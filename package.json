@@ -1,0 +1,56 @@
+{
+  "name": "nextpress-studio",
+  "version": "0.2.0",
+  "private": true,
+  "description": "NextPress Studio — Write once, publish everywhere.",
+  "main": "dist/main/main.js",
+  "scripts": {
+    "dev": "npm run build:main && concurrently -n next,electron -c cyan,yellow \"next dev --port 3000 ./renderer\" \"wait-on tcp:3000 && ELECTRON_IS_DEV=1 electron .\"",
+    "build:renderer": "next build ./renderer",
+    "build:main": "tsc -p main/tsconfig.json",
+    "build": "npm run build:renderer && npm run build:main",
+    "start": "electron .",
+    "postinstall": "electron-rebuild -m ."
+  },
+  "dependencies": {
+    "@tailwindcss/typography": "^0.5.19",
+    "@tiptap/extension-character-count": "^3.20.4",
+    "@tiptap/extension-highlight": "^3.20.4",
+    "@tiptap/extension-link": "^3.20.4",
+    "@tiptap/extension-placeholder": "^3.20.4",
+    "@tiptap/extension-task-item": "^3.20.4",
+    "@tiptap/extension-task-list": "^3.20.4",
+    "@tiptap/extension-text-align": "^3.20.4",
+    "@tiptap/extension-typography": "^3.20.4",
+    "@tiptap/extension-underline": "^3.20.4",
+    "@tiptap/react": "^3.20.4",
+    "@tiptap/starter-kit": "^3.20.4",
+    "better-sqlite3": "^11.7.0",
+    "clsx": "^2.1.1",
+    "electron-is-dev": "^2.0.0",
+    "lucide-react": "^0.577.0",
+    "tailwind-merge": "^3.5.0",
+    "zustand": "^5.0.12"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.1.0",
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "concurrently": "^9.1.2",
+    "electron": "^34.0.0",
+    "electron-rebuild": "^3.2.9",
+    "framer-motion": "^11.18.2",
+    "next": "^15.3.0",
+    "postcss": "^8.5.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "tailwindcss": "^4.1.0",
+    "typescript": "^5.7.3",
+    "wait-on": "^8.0.3"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
